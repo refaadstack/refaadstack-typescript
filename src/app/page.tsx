@@ -22,7 +22,7 @@ const ORGANIZATION_SCHEMA = {
   name: 'RefaadStack',
   url: 'https://www.refaadstack.com',
   logo: 'https://www.refaadstack.com/logo.png',
-  email: 'refaad16@gmail.com',
+  email: 'hello@refaadstack.com',
   telephone: '+62 823 7433 8273',
   address: {
     '@type': 'PostalAddress',
@@ -50,7 +50,7 @@ const LOCAL_BUSINESS_SCHEMA = {
   name: 'RefaadStack',
   image: 'https://www.refaadstack.com/logo.png',
   url: 'https://www.refaadstack.com',
-  email: 'refaad16@gmail.com',
+  email: 'hello@refaadstack.com',
   telephone: '+62 823 7433 8273',
   address: {
     '@type': 'PostalAddress',

@@ -80,7 +80,7 @@ Kirim hanya field yang mau diupdate. `content` diupdate → `excerpt` + `reading
 
 - Software house berbasis **Jambi, Indonesia**
 - Jam kerja: 09.00–17.00 WIB
-- WA: 6282374338273 · Email: refaad16@gmail.com
+- WA: 6282374338273 · Email: hello@refaadstack.com
 - Sosmed: Instagram @refaadstack, LinkedIn Redho Fadillah Adha
 - Layanan: pembuatan website, aplikasi web, POS, SaaS, dashboard, integrasi API
 - Target: UMKM, startup, bisnis retail Jambi & Indonesia

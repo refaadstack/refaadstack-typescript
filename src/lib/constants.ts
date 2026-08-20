@@ -3,7 +3,7 @@ export const COMPANY = {
   tagline: 'Bikin digital simpel, bisnis kamu jalan sendiri',
   description:
     'Software house dari Jambi yang bantu UMKM bikin website, aplikasi, dan sistem otomatis biar bisnis jadi lebih gampang. Gak perlu pusing urus teknis, kami yang handle dari nol sampai jadi.',
-  email: 'refaad16@gmail.com',
+  email: 'hello@refaadstack.com',
   phone: '+62 823 7433 8273',
   location: 'Jambi, Indonesia',
   whatsapp: '6282374338273',
