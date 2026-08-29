@@ -15,6 +15,30 @@ export const NAV_LINKS = [
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/products', label: 'Produk' },
   { href: '/blog', label: 'Blog' },
+  { href: '/collection', label: 'Koleksi' },
+] as const;
+
+export const COLLECTION_CATEGORIES = [
+  {
+    key: 'affiliate',
+    label: 'Link Affiliate',
+    description: 'Produk, tools, dan layanan yang kami rekomendasikan lewat link atribusi.',
+  },
+  {
+    key: 'youtube',
+    label: 'YouTube & Creator',
+    description: 'Channel dan konten yang layak kamu ikuti.',
+  },
+  {
+    key: 'social',
+    label: 'Social Media',
+    description: 'Profil dan komunitas di berbagai platform.',
+  },
+  {
+    key: 'tools',
+    label: 'Tools & Resources',
+    description: 'Tools, aplikasi, dan sumber daya yang kami pakai sehari-hari.',
+  },
 ] as const;
 
 export const STATS = [

@@ -100,6 +100,16 @@ export interface ImageUploadInput {
   data: string;
 }
 
+export interface CollectionItemInput {
+  title: string;
+  description: string | null;
+  url: string;
+  category: string;
+  image_url: string | null;
+  is_active: boolean;
+  sort_order: number;
+}
+
 function getFileExtension(fileName: string, fileType: string) {
   const extension = fileName.split('.').pop();
   if (extension) return extension.toLowerCase();
@@ -624,6 +634,61 @@ export async function deleteBlogPost(id: string) {
   return { success: true };
 }
 
+export async function getCollectionItems() {
+  const { data, error } = await supabaseAdmin
+    .from('collection_items')
+    .select('*')
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return data || [];
+}
+
+export async function getCollectionItemById(id: string) {
+  const { data, error } = await supabaseAdmin
+    .from('collection_items')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error('Collection item not found');
+  return data;
+}
+
+export async function createCollectionItem(input: CollectionItemInput) {
+  const { data, error } = await supabaseAdmin
+    .from('collection_items')
+    .insert(input as any)
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export async function updateCollectionItem(id: string, input: Partial<CollectionItemInput>) {
+  const { data, error } = await supabaseAdmin
+    .from('collection_items')
+    .update({
+      ...input,
+      updated_at: new Date().toISOString(),
+    } as any)
+    .eq('id', id)
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+export async function deleteCollectionItem(id: string) {
+  const { error } = await supabaseAdmin.from('collection_items').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+  return { success: true };
+}
+
 export async function getAdminStats() {
   const [
     portfolios,
@@ -635,6 +700,7 @@ export async function getAdminStats() {
     activeProjects,
     blogPosts,
     publishedBlogPosts,
+    collectionItems,
   ] = await Promise.all([
     countRows('portfolios'),
     countRows('products'),
@@ -645,6 +711,7 @@ export async function getAdminStats() {
     countRows('projects', (query) => query.eq('is_active', true)),
     countRows('blog_posts'),
     countRows('blog_posts', (query) => query.eq('is_published', true)),
+    countRows('collection_items'),
   ]);
 
   return {
@@ -657,6 +724,7 @@ export async function getAdminStats() {
     activeProjects,
     totalBlogPosts: blogPosts,
     publishedBlogPosts,
+    totalCollectionItems: collectionItems,
   };
 }
 

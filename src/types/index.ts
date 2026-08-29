@@ -70,6 +70,19 @@ export interface User {
   role: 'admin' | 'user';
 }
 
+export interface CollectionItem {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  category: string;
+  image_url: string | null;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface AuthState {
   user: User | null;
   isAuthenticated: boolean;

@@ -135,6 +135,20 @@ CREATE TABLE IF NOT EXISTS site_settings (
   CONSTRAINT site_settings_singleton CHECK (id = 1)
 );
 
+-- 10. Collection Items Table (affiliate links, YouTube profiles, curated links)
+CREATE TABLE IF NOT EXISTS collection_items (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  title TEXT NOT NULL,
+  description TEXT,
+  url TEXT NOT NULL,
+  category TEXT NOT NULL DEFAULT 'recommendation',
+  image_url TEXT,
+  is_active BOOLEAN DEFAULT true,
+  sort_order INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 -- Create RLS Policies (Row Level Security)
 ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
 ALTER TABLE portfolios ENABLE ROW LEVEL SECURITY;
@@ -145,6 +159,7 @@ ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE collection_items ENABLE ROW LEVEL SECURITY;
 
 -- Public read policies
 CREATE POLICY "Public can read portfolios" ON portfolios FOR SELECT USING (true);
@@ -155,6 +170,7 @@ CREATE POLICY "Public can read services" ON services FOR SELECT USING (is_active
 CREATE POLICY "Public can read products" ON products FOR SELECT USING (is_active = true);
 CREATE POLICY "Public can read testimonials" ON testimonials FOR SELECT USING (is_active = true);
 CREATE POLICY "Public can read site_settings" ON site_settings FOR SELECT USING (true);
+CREATE POLICY "Public can read collection_items" ON collection_items FOR SELECT USING (is_active = true);
 
 -- Admin policies (only authenticated admins can modify)
 CREATE POLICY "Admins can manage portfolios" ON portfolios FOR ALL USING (
@@ -176,6 +192,9 @@ CREATE POLICY "Admins can manage testimonials" ON testimonials FOR ALL USING (
   exists (select 1 from admins where id::text = current_user::text)
 );
 CREATE POLICY "Admins can manage site_settings" ON site_settings FOR ALL USING (
+  exists (select 1 from admins where id::text = current_user::text)
+);
+CREATE POLICY "Admins can manage collection_items" ON collection_items FOR ALL USING (
   exists (select 1 from admins where id::text = current_user::text)
 );
 
@@ -218,6 +237,9 @@ CREATE INDEX IF NOT EXISTS idx_portfolios_featured ON portfolios(featured);
 CREATE INDEX IF NOT EXISTS idx_portfolio_images_portfolio_id ON portfolio_images(portfolio_id);
 CREATE INDEX IF NOT EXISTS idx_services_sort_order ON services(sort_order);
 CREATE INDEX IF NOT EXISTS idx_testimonials_rating ON testimonials(rating);
+CREATE INDEX IF NOT EXISTS idx_collection_items_sort_order ON collection_items(sort_order);
+CREATE INDEX IF NOT EXISTS idx_collection_items_is_active ON collection_items(is_active);
+CREATE INDEX IF NOT EXISTS idx_collection_items_category ON collection_items(category);
 
 -- Done!
 SELECT 'Database schema created successfully!' as status;

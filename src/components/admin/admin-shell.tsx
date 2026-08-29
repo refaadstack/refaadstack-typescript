@@ -11,6 +11,7 @@ import {
   Gauge,
   House,
   ImageSquare,
+  LinkSimple,
   List,
   Package,
   ShoppingCart,
@@ -30,6 +31,7 @@ const ADMIN_NAV = [
   { title: 'Products', href: '/admin/products', icon: ShoppingCart },
   { title: 'Services', href: '/admin/services', icon: Package },
   { title: 'Testimonials', href: '/admin/testimonials', icon: ChatCircle },
+  { title: 'Collection', href: '/admin/collection', icon: LinkSimple },
   { title: 'Settings', href: '/admin/settings', icon: Gear },
 ];
 

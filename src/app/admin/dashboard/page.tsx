@@ -10,6 +10,7 @@ import {
   Folder,
   Gear,
   ImageSquare,
+  LinkSimple,
   Package,
   Plus,
   ShoppingCart,
@@ -31,6 +32,7 @@ interface AdminStats {
   activeProjects: number;
   totalBlogPosts: number;
   publishedBlogPosts: number;
+  totalCollectionItems: number;
 }
 
 interface OverviewData {
@@ -56,6 +58,7 @@ const EMPTY_OVERVIEW: OverviewData = {
     activeProjects: 0,
     totalBlogPosts: 0,
     publishedBlogPosts: 0,
+    totalCollectionItems: 0,
   },
   recent: {
     projects: [],
@@ -115,6 +118,7 @@ export default function AdminDashboardPage() {
       overview.stats.totalServices,
       overview.stats.totalTestimonials,
       overview.stats.totalBlogPosts,
+      overview.stats.totalCollectionItems,
     ];
     const filled = contentSlots.filter((value) => value > 0).length;
     return Math.round((filled / contentSlots.length) * 100);
@@ -192,6 +196,7 @@ export default function AdminDashboardPage() {
               { title: 'Tulis blog', href: '/admin/blog/new', icon: BookOpen },
               { title: 'Tambah portfolio', href: '/admin/portfolio/new', icon: ImageSquare },
               { title: 'Tambah produk', href: '/admin/products/new', icon: ShoppingCart },
+              { title: 'Tambah collection', href: '/admin/collection/new', icon: LinkSimple },
               { title: 'Kelola services', href: '/admin/services', icon: Package },
               { title: 'SEO settings', href: '/admin/settings', icon: Gear },
             ].map((item) => {
@@ -228,6 +233,7 @@ export default function AdminDashboardPage() {
               ['Products page', stats.activeProducts, '/products'],
               ['Services section', stats.totalServices, '/#services'],
               ['Testimonials section', stats.totalTestimonials, '/#testimonials'],
+              ['Collection page', stats.totalCollectionItems, '/collection'],
             ].map(([label, value, href]) => (
               <Link
                 key={String(label)}

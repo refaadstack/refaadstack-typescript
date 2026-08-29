@@ -1,5 +1,6 @@
 import {
   getBlogPosts,
+  getCollectionItems,
   getPortfolios,
   getProducts,
   getProjects,
@@ -49,6 +50,16 @@ export interface PublicTestimonial {
   testimonial: string;
   avatarUrl: string;
   rating: number;
+}
+
+export interface PublicCollectionItem {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  category: string;
+  imageUrl: string;
+  sortOrder: number;
 }
 
 export interface PublicProject {
@@ -294,6 +305,26 @@ export async function getPublicBlogPosts(): Promise<PublicBlogPost[]> {
       });
   } catch (error) {
     logDatabaseReadError('blog posts', error);
+    return [];
+  }
+}
+
+export async function getPublicCollectionItems(): Promise<PublicCollectionItem[]> {
+  try {
+    const items = await getCollectionItems();
+    return items
+      .filter((item: any) => item.is_active)
+      .map((item: any) => ({
+        id: String(item.id),
+        title: cleanCopy(item.title),
+        description: cleanCopy(item.description),
+        url: cleanCopy(item.url),
+        category: cleanCopy(item.category, 'recommendation'),
+        imageUrl: cleanCopy(item.image_url),
+        sortOrder: Number(item.sort_order || 0),
+      }));
+  } catch (error) {
+    logDatabaseReadError('collection items', error);
     return [];
   }
 }
