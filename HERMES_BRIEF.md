@@ -16,6 +16,39 @@ Rate limit: max 20 request/menit per IP. Kena 429 → tunggu 60 detik.
 | `PUT` | `https://www.refaadstack.com/api/blog` | Update artikel (pakai `slug`) |
 | `DELETE` | `https://www.refaadstack.com/api/blog?slug=xxx` | Hapus artikel |
 
+### Collection API
+
+Item koleksi memakai API key yang sama dengan Blog API.
+
+| Method | URL | Keterangan |
+|--------|-----|------------|
+| `GET` | `https://www.refaadstack.com/api/collection` | Baca spec lengkap |
+| `POST` | `https://www.refaadstack.com/api/collection` | Tambah item koleksi |
+| `PUT` | `https://www.refaadstack.com/api/collection` | Update item berdasarkan `id` |
+| `DELETE` | `https://www.refaadstack.com/api/collection?id=xxx` | Hapus item berdasarkan `id` |
+
+Header:
+
+```text
+x-api-key: rs_blog_UZWhN_zlbD1UFBlpJAtEPG__
+```
+
+POST body minimal:
+
+```json
+{
+  "title": "Judul item koleksi",
+  "url": "https://example.com",
+  "description": "Deskripsi singkat",
+  "category": "tools",
+  "image_url": "https://example.com/image.jpg",
+  "is_active": true,
+  "sort_order": 10
+}
+```
+
+`title` dan `url` wajib. Kategori standar: `affiliate`, `youtube`, `social`, `tools`. Rate limit sama: maksimal 20 request/menit per IP.
+
 ## POST Body
 
 ```json

@@ -357,6 +357,44 @@ export interface Database {
           updated_at?: string;
         };
       };
+      collection_items: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          url: string;
+          category: string;
+          image_url: string | null;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          url: string;
+          category?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          url?: string;
+          category?: string;
+          image_url?: string | null;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
     };
     Enums: {};
   };
