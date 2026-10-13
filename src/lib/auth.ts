@@ -7,7 +7,11 @@ import bcrypt from 'bcryptjs';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const JWT_SECRET = process.env.JWT_SECRET || 'refaadstack-default-jwt-secret-change-me';
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET is not configured');
+  return secret;
+}
 
 const supabaseAdmin = createClient(supabaseUrl, process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey);
 
@@ -38,7 +42,7 @@ function base64urlDecode(str: string): Buffer {
 function signJWT(payload: Record<string, unknown>): string {
   const header = base64urlEncode(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
   const body = base64urlEncode(JSON.stringify(payload));
-  const signature = crypto.createHmac('sha256', JWT_SECRET).update(`${header}.${body}`).digest('base64url');
+  const signature = crypto.createHmac('sha256', getJwtSecret()).update(`${header}.${body}`).digest('base64url');
   return `${header}.${body}.${signature}`;
 }
 
@@ -46,7 +50,7 @@ function verifyJWT(token: string): Record<string, unknown> | null {
   try {
     const [headerB64, bodyB64, sigB64] = token.split('.');
     if (!headerB64 || !bodyB64 || !sigB64) return null;
-    const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(`${headerB64}.${bodyB64}`).digest('base64url');
+    const expectedSig = crypto.createHmac('sha256', getJwtSecret()).update(`${headerB64}.${bodyB64}`).digest('base64url');
     if (!crypto.timingSafeEqual(Buffer.from(sigB64), Buffer.from(expectedSig))) return null;
     const payload = JSON.parse(base64urlDecode(bodyB64).toString('utf-8'));
     if (payload.exp && Date.now() > payload.exp * 1000) return null;
