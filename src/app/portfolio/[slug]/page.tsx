@@ -82,6 +82,7 @@ export default async function PortfolioDetailPage({
           { label: 'Kategori', value: portfolio.category },
           { label: 'Teknologi', value: tech },
         ]}
+        demoUrl={portfolio.demoUrl || undefined}
       />
 
       <Container className="pb-16 pt-8 sm:pb-20 sm:pt-12">

@@ -13,7 +13,6 @@ export const COMPANY = {
 export const NAV_LINKS = [
   { href: '/#services', label: 'Layanan' },
   { href: '/portfolio', label: 'Portfolio' },
-  { href: '/products', label: 'Produk' },
   { href: '/blog', label: 'Blog' },
   { href: '/collection', label: 'Koleksi' },
 ] as const;

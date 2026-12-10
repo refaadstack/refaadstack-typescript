@@ -32,6 +32,16 @@ const nextConfig = {
         destination: '/portfolio/:slug',
         permanent: true,
       },
+      {
+        source: '/products',
+        destination: '/portfolio',
+        permanent: true,
+      },
+      {
+        source: '/products/:slug',
+        destination: '/portfolio/:slug',
+        permanent: true,
+      },
     ];
   },
 };

@@ -32,6 +32,7 @@ export interface PortfolioInput {
   solution: string;
   impact_result: string;
   tech_stack: string[];
+  demo_url?: string | null;
   featured: boolean;
 }
 

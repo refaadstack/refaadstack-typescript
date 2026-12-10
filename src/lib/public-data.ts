@@ -38,6 +38,7 @@ export interface PublicPortfolio {
   solution: string;
   impactResult: string;
   techStack: string[];
+  demoUrl: string;
   featured: boolean;
   createdAt: string;
   images: { id: string; imageUrl: string; sortOrder: number }[];
@@ -246,6 +247,13 @@ export async function getPublicProducts(): Promise<PublicProduct[]> {
   }
 }
 
+// Fallback demo URL per slug sampai kolom `demo_url` tersedia di tabel portfolios.
+const PORTFOLIO_DEMO_URLS: Record<string, string> = {
+  'kasir-pro': 'https://kasirpro.refaadstack.com',
+  sekendeal: 'https://sekendeal.refaadstack.com',
+  akadnyacom: 'https://www.akadnya.com',
+};
+
 export async function getPublicPortfolios(): Promise<PublicPortfolio[]> {
   try {
     const portfolios = await getPortfolios();
@@ -260,6 +268,10 @@ export async function getPublicPortfolios(): Promise<PublicPortfolio[]> {
       solution: cleanCopy(portfolio.solution),
       impactResult: cleanCopy(portfolio.impact_result),
       techStack: cleanList(portfolio.tech_stack),
+      demoUrl: cleanCopy(
+        portfolio.demo_url,
+        PORTFOLIO_DEMO_URLS[cleanCopy(portfolio.slug, slugify(portfolio.title))] ?? '',
+      ),
       featured: Boolean(portfolio.featured),
       createdAt: cleanCopy(portfolio.created_at, '2026-01-01T00:00:00.000Z'),
       images: Array.isArray(portfolio.portfolio_images)

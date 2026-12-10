@@ -241,5 +241,8 @@ CREATE INDEX IF NOT EXISTS idx_collection_items_sort_order ON collection_items(s
 CREATE INDEX IF NOT EXISTS idx_collection_items_is_active ON collection_items(is_active);
 CREATE INDEX IF NOT EXISTS idx_collection_items_category ON collection_items(category);
 
+-- Migrasi: link demo live per portfolio (jalankan sekali di Supabase SQL editor)
+ALTER TABLE portfolios ADD COLUMN IF NOT EXISTS demo_url TEXT;
+
 -- Done!
 SELECT 'Database schema created successfully!' as status;

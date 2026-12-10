@@ -65,7 +65,7 @@ export function SearchForm() {
       case 'blog': return `/blog/${s}`;
       case 'project': return `/projects/${s}`;
       case 'portfolio': return `/portfolio/${s}`;
-      case 'product': return `/products/${s}`;
+      case 'product': return `/portfolio/${s}`;
     }
   }
 

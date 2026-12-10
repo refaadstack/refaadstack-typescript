@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft, ArrowUpRight } from '@phosphor-icons/react/dist/ssr';
 import { Container } from '@/components/public/container';
 import { ScreenshotFrame } from '@/components/public/screenshot-frame';
 
@@ -11,6 +11,7 @@ export function DetailHero({
   summary,
   image,
   meta,
+  demoUrl,
 }: {
   backHref: string;
   backLabel: string;
@@ -19,6 +20,7 @@ export function DetailHero({
   summary: string;
   image: string | null;
   meta?: { label: string; value: string }[];
+  demoUrl?: string;
 }) {
   return (
     <header className="pb-16 pt-24 sm:pb-20 sm:pt-28">
@@ -54,6 +56,17 @@ export function DetailHero({
                   </div>
                 ))}
               </dl>
+            ) : null}
+            {demoUrl ? (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition hover:opacity-85 active:translate-y-px"
+              >
+                Lihat Demo Live
+                <ArrowUpRight className="size-4" weight="bold" />
+              </a>
             ) : null}
           </div>
         </div>

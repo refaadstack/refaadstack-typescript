@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
       'Judul maksimal 70 karakter',
       'Pakai <h2>, <h3> dengan target keyword',
       'Paragraf pembuka harus mengandung target keyword',
-      'Tautkan internal ke /services, /portfolio, /products',
+      'Tautkan internal ke /#services, /portfolio',
       'Akhiri dengan CTA — ajak konsultasi via WhatsApp',
       'Content wajib dalam HTML (bukan plain text)',
     ],

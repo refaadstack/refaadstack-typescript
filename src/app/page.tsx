@@ -5,7 +5,6 @@ import { BlogPreview } from '@/components/sections/blog-preview';
 import { CTA } from '@/components/sections/cta';
 import { Hero } from '@/components/sections/hero';
 import { Process } from '@/components/sections/process';
-import { Products } from '@/components/sections/products';
 import { Services } from '@/components/sections/services';
 import { Stats } from '@/components/sections/stats';
 import { Testimonials } from '@/components/sections/testimonials';
@@ -103,7 +102,6 @@ export default async function HomePage() {
       <Services services={services} />
       <WhyUs />
       <Work projects={projects} portfolios={portfolios} />
-      <Products products={products} />
       <Process />
       <Testimonials testimonials={testimonials} />
       <BlogPreview posts={blogPosts} />
