@@ -252,6 +252,8 @@ const PORTFOLIO_DEMO_URLS: Record<string, string> = {
   'kasir-pro': 'https://kasirpro.refaadstack.com',
   sekendeal: 'https://sekendeal.refaadstack.com',
   akadnyacom: 'https://www.akadnya.com',
+  'cukur-reservasi-kasir-barbershop': 'https://barbershop.refaadstack.com',
+  'property-landing-developer-perumahan': 'https://property.refaadstack.com',
 };
 
 export async function getPublicPortfolios(): Promise<PublicPortfolio[]> {
